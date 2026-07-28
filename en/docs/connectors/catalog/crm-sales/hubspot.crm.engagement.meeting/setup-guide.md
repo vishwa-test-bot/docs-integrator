@@ -1,6 +1,10 @@
 ---
-title: Setup Guide
+connector: true
+connector_name: "hubspot.crm.engagement.meeting"
+title: "Setup Guide"
+description: "How to set up and configure the ballerinax/hubspot.crm.engagement.meeting connector."
 ---
+
 # Setup Guide
 
 This guide walks you through creating a HubSpot developer app and obtaining the OAuth 2.0 credentials required to use the HubSpot CRM Engagement Meetings connector.
@@ -9,11 +13,11 @@ This guide walks you through creating a HubSpot developer app and obtaining the 
 
 - A HubSpot developer account. If you do not have one, [sign up for a free account](https://developers.hubspot.com/get-started).
 
-## Step 1: Log in to the HubSpot developer portal
+## Log in to the HubSpot developer portal
 
 Log in to your [HubSpot developer account](https://app.hubspot.com/).
 
-## Step 2: Create a developer test account (optional)
+## Create a developer test account (optional)
 
 Developer test accounts let you test apps and integrations without affecting real HubSpot data.
 
@@ -37,7 +41,7 @@ Developer test accounts let you test apps and integrations without affecting rea
 Developer test accounts are for development and testing only. Do not use them in production.
 :::
 
-## Step 3: Create a HubSpot app
+## Create a HubSpot app
 
 1. Navigate to **Apps** in the left sidebar and select **Create app**.
 
@@ -47,7 +51,7 @@ Developer test accounts are for development and testing only. Do not use them in
 
    ![App name and description](/img/connectors/catalog/crm-sales/hubspot.crm.engagement.meeting/setup/app-name-desc.png)
 
-## Step 4: Set up authentication
+## Set up authentication
 
 1. Go to the **Auth** tab.
 
@@ -63,13 +67,13 @@ Developer test accounts are for development and testing only. Do not use them in
 
    ![Redirect URL](/img/connectors/catalog/crm-sales/hubspot.crm.engagement.meeting/setup/redirect-url.png)
 
-## Step 5: Get the client ID and client secret
+## Get the client ID and client secret
 
 In the **Auth** tab, copy the **Client ID** and **Client Secret**.
 
 ![Client ID and client secret](/img/connectors/catalog/crm-sales/hubspot.crm.engagement.meeting/setup/client-id-secret.png)
 
-## Step 6: Get the refresh token
+## Get the refresh token
 
 1. Construct the authorization URL:
 
@@ -97,3 +101,7 @@ In the **Auth** tab, copy the **Client ID** and **Client Secret**.
 :::tip
 Store the client ID, client secret, and refresh token securely. Use Ballerina's `configurable` feature and a `Config.toml` file to supply them at runtime.
 :::
+
+## Next steps
+
+- [Action Reference](action-reference.md) - Available operations
