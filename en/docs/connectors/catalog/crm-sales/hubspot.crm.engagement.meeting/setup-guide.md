@@ -1,90 +1,97 @@
 ---
-title: Setup Guide
+connector: true
+connector_name: "hubspot.crm.engagement.meeting"
+title: "Setup Guide"
+description: "How to set up and configure the ballerinax/hubspot.crm.engagement.meeting connector."
 ---
+
 # Setup Guide
 
-This guide walks you through creating a HubSpot developer app and obtaining the OAuth 2.0 credentials required to use the HubSpot CRM Engagement Meetings connector.
+To use the HubSpot CRM Engagement Meeting connector, you need a HubSpot developer account, a registered HubSpot app, and OAuth 2.0 credentials.
 
 ## Prerequisites
 
-- A HubSpot developer account. If you do not have one, [sign up for a free account](https://developers.hubspot.com/get-started).
+- A [HubSpot Developer Account](https://developers.hubspot.com/get-started)
 
-## Step 1: Log in to the HubSpot developer portal
+## Create or Log In to a HubSpot Developer Account
 
-Log in to your [HubSpot developer account](https://app.hubspot.com/).
+If you already have a HubSpot developer account, log in at the [HubSpot developer portal](https://app.hubspot.com/).
 
-## Step 2: Create a developer test account (optional)
+If you do not have an account, sign up for a free developer account at [https://developers.hubspot.com/get-started](https://developers.hubspot.com/get-started).
 
-Developer test accounts let you test apps and integrations without affecting real HubSpot data.
+## Create a Developer Test Account
 
-1. Select **Test accounts** in the left sidebar.
-
-   ![Test accounts section](/img/connectors/catalog/crm-sales/hubspot.crm.engagement.meeting/setup/test-account.png)
-
-2. Select **Create developer test account**.
-
-   ![Create developer test account](/img/connectors/catalog/crm-sales/hubspot.crm.engagement.meeting/setup/create-test-account.png)
-
-3. Provide a name and select **Create**.
-
-   ![Name the test account](/img/connectors/catalog/crm-sales/hubspot.crm.engagement.meeting/setup/create-account.png)
-
-4. The new account appears in the test accounts list.
-
-   ![Test account portal](/img/connectors/catalog/crm-sales/hubspot.crm.engagement.meeting/setup/test-account-portal.png)
+Within app developer accounts, you can create a [developer test account](https://developers.hubspot.com/beta-docs/getting-started/account-types#developer-test-accounts) to test apps and integrations without affecting real HubSpot data.
 
 :::note
 Developer test accounts are for development and testing only. Do not use them in production.
 :::
 
-## Step 3: Create a HubSpot app
+1. Go to the **Test accounts** section from the left sidebar.
 
-1. Navigate to **Apps** in the left sidebar and select **Create app**.
+   ![HubSpot Developer Portal](/img/connectors/catalog/crm-sales/hubspot.crm.engagement.meeting/test-account.png)
 
-   ![Create app](/img/connectors/catalog/crm-sales/hubspot.crm.engagement.meeting/setup/create-app.png)
+2. Click **Create developer test account** in the top right corner.
 
-2. Enter a public app name and an optional description.
+   ![HubSpot Developer Test Account](/img/connectors/catalog/crm-sales/hubspot.crm.engagement.meeting/create-test-account.png)
 
-   ![App name and description](/img/connectors/catalog/crm-sales/hubspot.crm.engagement.meeting/setup/app-name-desc.png)
+3. Provide a name for the test account and click **Create**.
 
-## Step 4: Set up authentication
+   ![HubSpot Developer Test Account](/img/connectors/catalog/crm-sales/hubspot.crm.engagement.meeting/create-account.png)
 
-1. Go to the **Auth** tab.
+4. The newly created test account appears in the list of test accounts.
 
-   ![Configure authentication](/img/connectors/catalog/crm-sales/hubspot.crm.engagement.meeting/setup/config-auth.png)
+   ![Test account portal](/img/connectors/catalog/crm-sales/hubspot.crm.engagement.meeting/test-account-portal.png)
 
-2. Under **Scopes**, select **Add new scopes** and add:
+## Create a HubSpot App
+
+1. Navigate to the **Apps** section from the left sidebar and click **Create app** in the top right corner.
+
+   ![Create app](/img/connectors/catalog/crm-sales/hubspot.crm.engagement.meeting/create-app.png)
+
+2. Provide a public app name and description for your app.
+
+   ![App name description](/img/connectors/catalog/crm-sales/hubspot.crm.engagement.meeting/app-name-desc.png)
+
+## Configure App Authentication
+
+1. Move to the **Auth** tab.
+
+   ![Config auth](/img/connectors/catalog/crm-sales/hubspot.crm.engagement.meeting/config-auth.png)
+
+2. In the **Scopes** section, add the following scopes using the **Add new scopes** button:
    - `crm.objects.contacts.read`
    - `crm.objects.contacts.write`
 
-   ![Add scopes](/img/connectors/catalog/crm-sales/hubspot.crm.engagement.meeting/setup/add-scopes.png)
+   ![add scopes](/img/connectors/catalog/crm-sales/hubspot.crm.engagement.meeting/add-scopes.png)
 
-3. Under **Redirect URL**, add your redirect URL and select **Create App**.
+3. In the **Redirect URL** section, add the redirect URL for your app (you can use `localhost` for testing), then click **Create App**.
 
-   ![Redirect URL](/img/connectors/catalog/crm-sales/hubspot.crm.engagement.meeting/setup/redirect-url.png)
+   ![redirect url](/img/connectors/catalog/crm-sales/hubspot.crm.engagement.meeting/redirect-url.png)
 
-## Step 5: Get the client ID and client secret
+## Obtain Client ID and Client Secret
 
-In the **Auth** tab, copy the **Client ID** and **Client Secret**.
+Navigate to the **Auth** tab of your app. Copy and securely store the **Client ID** and **Client Secret** values displayed there.
 
-![Client ID and client secret](/img/connectors/catalog/crm-sales/hubspot.crm.engagement.meeting/setup/client-id-secret.png)
+![client-id-secret](/img/connectors/catalog/crm-sales/hubspot.crm.engagement.meeting/client-id-secret.png)
 
-## Step 6: Get the refresh token
+## Complete the OAuth2 Authorization Flow
 
-1. Construct the authorization URL:
+1. Construct an authorization URL in the following format and open it in a browser:
 
    ```
    https://app.hubspot.com/oauth/authorize?client_id=<YOUR_CLIENT_ID>&scope=<YOUR_SCOPES>&redirect_uri=<YOUR_REDIRECT_URI>
    ```
 
-2. Open the URL in a browser and select your developer test account.
+2. Select your developer test account to install the app when prompted.
 
-   ![OAuth consent screen](/img/connectors/catalog/crm-sales/hubspot.crm.engagement.meeting/setup/hubspot-oauth-consent-screen.png)
+   ![hubspot-oauth-consent-screen](/img/connectors/catalog/crm-sales/hubspot.crm.engagement.meeting/hubspot-oauth-consent-screen.png)
 
-3. Copy the authorization code from the redirect URL.
+3. After authorization, a code is displayed in the browser. Copy this code.
 
-4. Exchange the code for tokens:
+4. Exchange the code for an access token by running the following curl command (replace placeholders with your values):
 
+   **Linux/macOS:**
    ```bash
    curl --request POST \
      --url https://api.hubapi.com/oauth/v1/token \
@@ -92,8 +99,27 @@ In the **Auth** tab, copy the **Client ID** and **Client Secret**.
      --data 'grant_type=authorization_code&code=<CODE>&redirect_uri=<YOUR_REDIRECT_URI>&client_id=<YOUR_CLIENT_ID>&client_secret=<YOUR_CLIENT_SECRET>'
    ```
 
-5. Copy the `refresh_token` from the response.
+   **Windows:**
+   ```bash
+   curl --request POST ^
+     --url https://api.hubapi.com/oauth/v1/token ^
+     --header 'content-type: application/x-www-form-urlencoded' ^
+     --data 'grant_type=authorization_code&code=<CODE>&redirect_uri=<YOUR_REDIRECT_URI>&client_id=<YOUR_CLIENT_ID>&client_secret=<YOUR_CLIENT_SECRET>'
+   ```
 
-:::tip
-Store the client ID, client secret, and refresh token securely. Use Ballerina's `configurable` feature and a `Config.toml` file to supply them at runtime.
-:::
+   The response contains the `access_token` and `refresh_token`:
+
+   ```json
+   {
+     "token_type": "bearer",
+     "refresh_token": "<Refresh Token>",
+     "access_token": "<Access Token>",
+     "expires_in": 1800
+   }
+   ```
+
+5. Store the `refresh_token` securely — it is used by the connector to obtain new access tokens automatically.
+
+## Next steps
+
+- [Action Reference](action-reference.md) - Available operations
